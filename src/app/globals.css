@@ -1,0 +1,32 @@
+:root{--bg:#f6f4ef;--ink:#1a1a17;--mute:#6b685f;--line:#dcd8cc;--acc:#e8531f;--card:#fffdf8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:24px 16px}}
+.narrow{max-width:720px;margin:0 auto;padding:56px 24px}
+h1,h2,h3,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.5px;line-height:1.15}
+.mute{color:var(--mute);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:24px 0 8px}
+.stats .big{display:block;font-size:clamp(28px,5vw,38px);line-height:1.2}
+.stats .behind{color:var(--acc)}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart text{fill:var(--mute);font-size:20px}
+@media(min-width:901px){.chart text{font-size:13px}}
+.chart .lbl{fill:var(--ink)}
+.chart [role=button]{cursor:pointer;outline:none}
+.chart [role=button]:focus-visible circle.ring{stroke:var(--ink);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--mute);margin-top:8px}
+aside{border-left:1px solid var(--line);padding-left:32px}
+@media(max-width:900px){aside{border:0;padding:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{font-size:22px;margin:4px 0}
+.card p{font-size:14px;margin-top:8px;white-space:pre-wrap}
+.btn,button{font:inherit;font-size:13px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary,button.primary{background:var(--ink);color:#fff}
+.feed h4{font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin:28px 0 8px}
+.row{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.row small{display:block;color:var(--mute);font-size:12px}
+pre{background:#ece8dc;border-radius:6px;padding:10px;font-size:12px;overflow:auto;margin:8px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
