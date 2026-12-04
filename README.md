@@ -1,5 +1,13 @@
 # Curveline
 
+[![CI](https://github.com/Muhamed555/curveline/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhamed555/curveline/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-e8531f.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![MCP](https://img.shields.io/badge/MCP-server-1a1a17)](https://modelcontextprotocol.io)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Muhamed555/curveline/pulls)
+[![GitHub stars](https://img.shields.io/github/stars/Muhamed555/curveline?style=flat&logo=github)](https://github.com/Muhamed555/curveline/stargazers)
+
 **A progress curve you can show your client, kept current by you or your agents.**
 
 Most project tools are built for the team. Curveline is built for the meeting where you show the client where things stand:
