@@ -13,7 +13,7 @@ Agent changes wait for your approval before the client sees them.
 
 - **Milestones are points on the curve.** Each has a planned date and planned cumulative %, and once delivered, an actual date and actual %.
 - **Plan vs actual.** The dashed line is the plan, the solid line is what happened, the dotted line is a forecast from your average velocity so far.
-- **One link for the client.** A read-only URL, no login. It only ever shows approved changes.
+- **One link for the client.** A read-only URL, no login. It opens on just the curve: hover a point for a quick look, click it for the full details and proof. The summary and updates sit under a collapsed section. It only ever shows approved changes.
 - **Agents propose, humans approve.** Writes with an agent token go to a review queue (`/manage`). Writes with a manage token apply immediately.
 
 | Token | Can do | Used by |

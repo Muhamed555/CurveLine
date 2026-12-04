@@ -8,7 +8,8 @@ const fmt = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US"
 
 export default function Curve({ v }: { v: View }) {
   const ms = v.milestones;
-  const [sel, setSel] = useState<string | null>(ms.filter((m) => m.actual_date).at(-1)?.id as string ?? ms[0]?.id as string ?? null);
+  const [sel, setSel] = useState<string | null>(null); // clicked: details open
+  const [hov, setHov] = useState<string | null>(null); // hovered/focused: tooltip only
   const { summary: s } = v;
   const days = [...v.planned, ...v.actual].map((p) => toDay(p.date)).concat(toDay(v.today), s.forecastDate ? [toDay(s.forecastDate)] : []);
   const [lo, hi] = [Math.min(...days), Math.max(...days)];
@@ -18,9 +19,14 @@ export default function Curve({ v }: { v: View }) {
   const last = v.actual.at(-1);
   const ticks = [0, 1, 2, 3].map((i) => fromDay(Math.round(lo + ((hi - lo) * i) / 3)));
   const chosen = ms.find((m) => m.id === sel);
+  const tipM = ms.find((m) => m.id === hov);
+  const pos = (m: (typeof ms)[number]) =>
+    m.actual_date != null ? { x: X(m.actual_date as string), y: Y(m.actual_pct as number) } : { x: X(m.planned_date as string), y: Y(m.planned_pct as number) };
+  const tip = tipM && pos(tipM);
 
   return (
-    <>
+    <div onKeyDown={(e) => e.key === "Escape" && setSel(null)}>
+      <div className="plot">
       <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Progress ${s.pct}% complete`}>
         {[0, 25, 50, 75, 100].map((p) => (
           <g key={p}>
@@ -39,10 +45,11 @@ export default function Curve({ v }: { v: View }) {
         {ms.map((m) => {
           const done = m.actual_date != null;
           const [cx, cy] = done ? [X(m.actual_date as string), Y(m.actual_pct as number)] : [X(m.planned_date as string), Y(m.planned_pct as number)];
-          const pick = () => setSel(m.id as string);
+          const pick = () => setSel((cur) => (cur === m.id ? null : (m.id as string)));
           return (
             <g key={m.id as string} role="button" tabIndex={0} aria-label={`${m.title}${done ? ", delivered" : ", upcoming"}`}
-               onClick={pick} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick())}>
+               onClick={pick} onMouseEnter={() => setHov(m.id as string)} onMouseLeave={() => setHov(null)}
+               onFocus={() => setHov(m.id as string)} onBlur={() => setHov(null)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick())}>
               <circle cx={cx} cy={cy} r={16} fill="transparent" />
               {sel === m.id && <circle className="ring" cx={cx} cy={cy} r={13} fill="none" stroke="#1a1a17" strokeWidth={2} />}
               <circle cx={cx} cy={cy} r={7} fill={done ? "#e8531f" : "#f6f4ef"} stroke="#e8531f" strokeWidth={done ? 3 : 2.5} />
@@ -50,6 +57,15 @@ export default function Curve({ v }: { v: View }) {
           );
         })}
       </svg>
+      {tipM && tip && (
+        <div className={`tip ${tip.x > W * 0.6 ? "left" : ""}`} style={{ left: `${(tip.x / W) * 100}%`, top: `${(tip.y / H) * 100}%` }} role="tooltip">
+          <b>{tipM.title}</b>
+          <span>
+            {tipM.actual_date ? `Delivered ${fmt(tipM.actual_date as string)} · ${tipM.actual_pct}%` : `Planned ${fmt(tipM.planned_date as string)} · ${tipM.planned_pct}%`}
+          </span>
+        </div>
+      )}
+      </div>
       <div className="legend">
         <span><b style={{ color: "#e8531f" }}>━</b> Actual</span>
         <span>┅ Planned</span>
@@ -60,12 +76,13 @@ export default function Curve({ v }: { v: View }) {
           <div className="mute">
             {chosen.actual_date ? `Delivered ${fmt(chosen.actual_date as string)} · ${chosen.actual_pct}%` : `Planned ${fmt(chosen.planned_date as string)} · ${chosen.planned_pct}%`}
           </div>
+          <button className="close" onClick={() => setSel(null)} aria-label="Close details">×</button>
           <h3>{chosen.title}</h3>
           {chosen.note && <p>{chosen.note}</p>}
           {chosen.proof_url && <p><a className="btn" href={chosen.proof_url as string} target="_blank" rel="noopener noreferrer">View proof ↗</a></p>}
           <p className="mute">Last updated by {chosen.updated_by}</p>
         </div>
       )}
-    </>
+    </div>
   );
 }

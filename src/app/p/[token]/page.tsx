@@ -13,10 +13,11 @@ export default async function Page({ params }: { params: Promise<{ token: string
   const s = v.summary;
   const fmt = (d: string | null) => (d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "—");
   return (
-    <main className="wrap">
-      <section>
-        <h1>{v.project.name}</h1>
-        {v.project.client && <p className="mute">Prepared for {v.project.client}</p>}
+    <main className="center">
+      <p className="mute title">{v.project.name}{v.project.client && ` · for ${v.project.client}`}</p>
+      {v.milestones.length ? <Curve v={v} /> : <p className="mute">No milestones yet.</p>}
+      <details className="more">
+        <summary>Summary &amp; updates</summary>
         <div className="stats">
           <div><span className="big">{Math.round(s.pct)}%</span><span className="mute">complete</span></div>
           <div>
@@ -27,18 +28,17 @@ export default async function Page({ params }: { params: Promise<{ token: string
           </div>
           <div><span className="big">{fmt(s.forecastDate)}</span><span className="mute">forecast finish (plan: {fmt(s.plannedEnd)})</span></div>
         </div>
-        {v.milestones.length ? <Curve v={v} /> : <p className="mute">No milestones yet.</p>}
-      </section>
-      <aside className="feed">
-        <h4 style={{ marginTop: 0 }}>Latest updates</h4>
-        {v.updates.length === 0 && <p className="mute">Nothing yet.</p>}
-        {v.updates.map((u, i) => (
-          <div className="row" key={i}>
-            <small>{fmt((u.created_at as string).slice(0, 10))} · {u.actor}</small>
-            {u.body}
-          </div>
-        ))}
-      </aside>
+        <div className="feed">
+          <h4>Latest updates</h4>
+          {v.updates.length === 0 && <p className="mute">Nothing yet.</p>}
+          {v.updates.map((u, i) => (
+            <div className="row" key={i}>
+              <small>{fmt((u.created_at as string).slice(0, 10))} · {u.actor}</small>
+              {u.body}
+            </div>
+          ))}
+        </div>
+      </details>
     </main>
   );
 }
